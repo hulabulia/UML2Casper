@@ -53,5 +53,63 @@ namespace PizzaLibrary.Services
                 Console.WriteLine(menuItem);
             }
         }
+        public List<MenuItem> GetMenuItemsByType(MenuType menuType)
+        {
+            List<MenuItem> result = new List<MenuItem>();
+            foreach (MenuItem menuItem in _menuItems)
+            {
+                if (menuItem.TheMenuType == menuType)
+                {
+                    result.Add(menuItem);
+                }
+            }
+            return result;
+        }
+        public MenuItem? GetExpensiveMenuItem(MenuType menuType)
+        {
+            List<MenuItem> result = GetMenuItemsByType(menuType);
+            MenuItem? expensiveMenuItem = null;
+            foreach (MenuItem menuItem in result)
+            {
+                if (expensiveMenuItem == null || menuItem.Price > expensiveMenuItem.Price)
+                {
+                    expensiveMenuItem = menuItem;
+                }
+            }
+            return expensiveMenuItem;
+        }
+
+        public MenuItem? GetExpensivePizza()
+        {
+            MenuItem? expensivePizza = null;
+            foreach (MenuItem menuItem in _menuItems)
+            {
+                //tjekker om menuitem er en af de to pizzatyper i MenuType, man kunne nok også tjekke om menuitem container pizza i navnet
+                if (menuItem.TheMenuType == MenuType.PIZZECLASSSICHE || menuItem.TheMenuType == MenuType.PIZZESPECIALI)
+                {
+                    if (expensivePizza == null || menuItem.Price > expensivePizza.Price)
+                    {
+                        expensivePizza = menuItem;
+                    }
+                }
+            }
+            return expensivePizza;
+        }
+        public void PrintFullMenu()
+        {
+            foreach (MenuType type in Enum.GetValues(typeof(MenuType)))
+            {
+                Console.WriteLine();
+                Console.WriteLine($"Menu Type: {type}");
+
+                foreach (MenuItem menuItem in _menuItems)
+                {
+                    if (menuItem.TheMenuType == type)
+                    {
+                        Console.WriteLine(menuItem);
+                    }
+                }
+            }
+        }
     }
 }

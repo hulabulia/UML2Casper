@@ -14,13 +14,13 @@ namespace PizzaLibrary.Models
         public string Name { get; set; }
 
 
-        public Customer(string name, string mobile, string address)
+        public Customer(string name, string mobile, string address, bool clubMember)
         {
             Id = _nextId++;
             Name = name;
             Mobile = mobile;
             Address = address;
-            ClubMember = false;
+            ClubMember = clubMember;
         }
         public override string ToString()
         {

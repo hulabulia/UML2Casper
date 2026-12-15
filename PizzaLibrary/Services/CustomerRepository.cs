@@ -45,5 +45,25 @@ namespace PizzaLibrary.Services
                 Console.WriteLine(customer);
             }
         }
+        public void GetAllClubMembers()
+        {
+            foreach (Customer customer in _customers.Values)
+            {
+                if (customer.ClubMember)
+                {
+                    Console.WriteLine(customer);
+                }
+            }
+        }
+        public void GetAllCustomersWithAddress()
+        {
+            foreach (Customer customer in _customers.Values)
+            {
+                if (customer.Address.Contains("Roskilde"))
+                {
+                    Console.WriteLine(customer);
+                }
+            }
+        }
     }
 }
