@@ -1,5 +1,6 @@
 ﻿using PizzaLibrary.Interfaces;
 using PizzaLibrary.Models;
+using PizzaLibrary.Data;
 using System;
 using System.Collections.Generic;
 using System.Reflection.Metadata;
@@ -13,7 +14,7 @@ namespace PizzaLibrary.Services
 
         public CustomerRepository()
         {
-            _customers = new Dictionary<string, Customer>();
+            _customers = new Dictionary<string, Customer>(MockData.CustomerData);
         }
 
         public int Count
