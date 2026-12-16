@@ -1,22 +1,39 @@
-﻿using System;
+﻿using PizzaLibrary.Interfaces;
+using PizzaLibrary.Models;
+using ConsoleMenu.Menu;
+using System;
 using System.Collections.Generic;
 using System.Text;
-using PizzaLibrary.Interfaces;
 
-namespace UML2Console.Controllers.Customers
+namespace ConsoleMenu.Controllers.Customers
 {
-    public class ShowMenuItemController
+    public class AddCustomerController
     {
-        private IMenuItemRepository _menuItemRepository;
-        public ShowMenuItemController(IMenuItemRepository menuItemRepository)
+        public double vipDiscount = 0;
+        public bool isVipCustomer;
+        ICustomerRepository _customerRepository;
+        public Customer Customer { get; set; }
+        public VIPCustomer VIPCustomer { get; set; }
+        public AddCustomerController(string name, string mobile, string address, string city, bool clubMember, ICustomerRepository customerRepository,double vipDiscount, bool isVip)
         {
-            _menuItemRepository = menuItemRepository;
+            if (isVip)
+            {
+                Customer = new VIPCustomer(name, mobile, address, city, clubMember,vipDiscount);
+            }
+            else
+            {
+                Customer = new Customer(name, mobile, address, city, clubMember);
+            }
+            _customerRepository = customerRepository;
         }
 
-        public void ShowAllMenuItems()
+        public void AddCustomer()
         {
-            _menuItemRepository.PrintAllMenuItems();
+            _customerRepository.AddCustomer(Customer);
         }
+
+
     }
+
 
 }

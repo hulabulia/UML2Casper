@@ -11,10 +11,11 @@ namespace PizzaLibrary.Data
         private static Dictionary<string, Customer> _customerData =
             new Dictionary<string, Customer>()
             {
-            { "12121212", new Customer("Mikkel", "12121212", "Street 123. Roskilde", false) },
-            { "13131313", new Customer("Charlotte", "13131313", "Avenue 321. Hvalsø", true) },
-            { "14141414", new Customer("Carina", "14141414", "High Street 234. Næstved", false) },
-            { "15151515", new Customer("Muhammed", "15151515", "North Street 345. Roskilde", true) }
+            { "12121212", new Customer("Mikkel", "12121212", "Street 123", "Roskilde", false) },
+            { "13131313", new Customer("Charlotte", "13131313", "Avenue 321", "Hvalsø", true) },
+            { "14141414", new Customer("Carina", "14141414", "High Street 234", "Næstved", false) },
+            { "15151515", new Customer("Muhammed", "15151515", "North Street 345", "Roskilde", true) },
+            { "12345678", new VIPCustomer("Casper", "12345678", "123 Main St", "Næstved", true, 10) }
             };
 
         private static List<MenuItem> _menuItemData =
@@ -27,8 +28,9 @@ namespace PizzaLibrary.Data
             new MenuItem("Quattro Stagioni", 98, "Tomat, ost, skinke, champignon, rejer & paprika", MenuType.PIZZECLASSSICHE),
             new MenuItem("Marinara", 97, "Tomat, ost, rejer, muslinger & hvidløg", MenuType.PIZZECLASSSICHE),
             new MenuItem("Vegetariana", 98, "Tomat, ost & grønsager", MenuType.PIZZECLASSSICHE),
-            new MenuItem("Italiana", 97, "Tomat, ost, løg & kødsauce", MenuType.PIZZECLASSSICHE)
-
+            new MenuItem("Italiana", 97, "Tomat, ost, løg & kødsauce", MenuType.PIZZECLASSSICHE),
+            new Beverage("Coca Cola", 25, "Sodavand", MenuType.DRIKKEVARER, false),
+            new Beverage("Carlsberg", 35, "Øl", MenuType.DRIKKEVARER, true)
             };
         #endregion
 

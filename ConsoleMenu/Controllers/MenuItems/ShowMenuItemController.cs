@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using PizzaLibrary.Interfaces;
 
-namespace UML2Console.Controllers.MenuItems
+namespace ConsoleMenu.Controllers.MenuItems
 {
     public class ShowMenuItemController
     {

@@ -1,4 +1,4 @@
-﻿using UML2Console.Menu;
+﻿using ConsoleMenu.Menu;
 
 UserMenu menu = new UserMenu();
 menu.ShowMenu();

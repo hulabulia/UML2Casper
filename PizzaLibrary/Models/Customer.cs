@@ -12,19 +12,22 @@ namespace PizzaLibrary.Models
         public int Id { get; }
         public string Mobile { get; set; }
         public string Name { get; set; }
+        public string City { get; set; }
 
 
-        public Customer(string name, string mobile, string address, bool clubMember)
+        public Customer(string name, string mobile, string address, string city, bool clubMember)
         {
             Id = _nextId++;
             Name = name;
             Mobile = mobile;
             Address = address;
+            City = city;
             ClubMember = clubMember;
+            
         }
         public override string ToString()
         {
-            return $"Id: {Id}, Name: {Name}, Mobile: {Mobile}, Address: {Address}, ClubMember: {ClubMember}";
+            return $"Id: {Id}, Navn: {Name}, Tlf: {Mobile}, Addresse: {Address} {City}, ClubMember: {ClubMember}";
         }
     }
 }

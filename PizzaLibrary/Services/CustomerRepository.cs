@@ -1,10 +1,6 @@
-﻿using PizzaLibrary.Interfaces;
+﻿using PizzaLibrary.Data;
+using PizzaLibrary.Interfaces;
 using PizzaLibrary.Models;
-using PizzaLibrary.Data;
-using System;
-using System.Collections.Generic;
-using System.Reflection.Metadata;
-using System.Text;
 
 namespace PizzaLibrary.Services
 {
@@ -43,7 +39,9 @@ namespace PizzaLibrary.Services
             foreach (Customer customer in _customers.Values)
             {
                 Console.WriteLine(customer);
+
             }
+          
         }
         public void GetAllClubMembers()
         {
@@ -59,7 +57,7 @@ namespace PizzaLibrary.Services
         {
             foreach (Customer customer in _customers.Values)
             {
-                if (customer.Address.Contains("Roskilde"))
+                if (customer.City == "Roskilde")
                 {
                     Console.WriteLine(customer);
                 }

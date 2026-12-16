@@ -23,7 +23,7 @@ namespace PizzaLibrary.Models
         }
         public override string ToString()
         {
-            return $"No: {No}, Name: {Name}, Price: {Price}, Description: {Description}, MenuType: {TheMenuType}";
+            return $"No: {No}, Navn: {Name}, Pris: {Price}, Beskrivelse: {Description}, MenuType: {TheMenuType}";
         }
     }
 }
